@@ -1,0 +1,6 @@
+{
+  "name": "روبيل — ذوبان الفراولة البطيء",
+  "description": "تجربة تفاعلية فاخرة ومتجر إلكتروني لحلويات الفراولة والكريمة من روبيل، بأسعار مصرية وخيارات دفع محلية متنوعة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

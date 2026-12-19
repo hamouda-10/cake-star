@@ -1,0 +1,1014 @@
+@import "tailwindcss";
+
+:root {
+  --night: #1e0708;
+  --stage: #631112;
+  --cream: #f7e5d9;
+  --fruit: #8a2520;
+  --accent: #d28a6a;
+  --textL: #f8eee6;
+  --textD: #2a0e0c;
+  --creamHead: #4a1210;
+  --H: 100vh;
+  --u: min(calc(100vw / 1440), calc(var(--H) / 635));
+}
+
+html.pt {
+  --u: min(calc(100vw / 390), calc(var(--H) / 700));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--night);
+  color: var(--textL);
+  font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--textL);
+  overflow-x: hidden;
+  font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+}
+
+.ruqaa,
+.serif {
+  font-family: "Aref Ruqaa", Georgia, serif;
+  font-weight: 700;
+  letter-spacing: 0 !important;
+}
+
+.ruqaa-regular {
+  font-family: "Aref Ruqaa", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0 !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #140405;
+}
+::-webkit-scrollbar-thumb {
+  background: #4e1819;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #732524;
+}
+
+/* Fixed WebGL Video Stage */
+#stage {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+#stage.ready {
+  opacity: 1;
+}
+
+#stage.stage-exit {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* Fixed Navigation Chrome (z-index: 8) */
+.nav {
+  position: fixed;
+  left: calc(84 * var(--u));
+  right: calc(41 * var(--u));
+  top: calc(12 * var(--u));
+  height: calc(52 * var(--u));
+  min-height: 44px;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 8;
+  color: var(--textL);
+  transition: color 0.35s ease, background-color 0.35s ease, backdrop-filter 0.35s ease;
+  pointer-events: none;
+}
+
+.nav > * {
+  pointer-events: auto;
+}
+
+body.light-nav .nav {
+  color: var(--textD);
+}
+
+body.in-shop .nav {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 68px;
+  padding: 0 clamp(20px, 4vw, 60px);
+  background: rgba(24, 6, 7, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(248, 238, 230, 0.1);
+  color: var(--textL);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: baseline;
+  white-space: nowrap;
+  gap: calc(14 * var(--u));
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav-wordmark {
+  font-size: max(26px, calc(38 * var(--u)));
+  line-height: 1;
+}
+
+.nav-tagline {
+  font-size: max(13px, calc(18 * var(--u)));
+  font-weight: 400;
+  opacity: 0.9;
+  transform: translateY(calc(-2 * var(--u)));
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--u));
+}
+
+.nav-text-link {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: max(13px, calc(16 * var(--u)));
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 6px 2px;
+  position: relative;
+  opacity: 0.92;
+  transition: opacity 0.2s ease;
+}
+
+.nav-text-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-text-link:hover {
+  opacity: 1;
+}
+
+.nav-text-link:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: max(13px, calc(16 * var(--u)));
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 6px 4px;
+  transition: opacity 0.2s ease;
+}
+
+.nav-cart-btn:hover {
+  opacity: 0.8;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.2s ease;
+}
+
+.pill-btn:hover {
+  background: var(--textL);
+  color: var(--night);
+  border-color: var(--textL);
+}
+
+body.light-nav .nav .pill-btn:hover {
+  background: var(--textD);
+  color: var(--cream);
+  border-color: var(--textD);
+}
+
+.pill-btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid var(--textL);
+  border-radius: 999px;
+  background: var(--textL);
+  color: var(--night);
+  font-family: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.pill-btn-solid:hover {
+  background: transparent;
+  color: var(--textL);
+}
+
+.nav-sub-btn {
+  height: max(36px, calc(44 * var(--u)));
+  padding: 0 max(18px, calc(26 * var(--u)));
+  font-size: max(12px, calc(15 * var(--u)));
+}
+
+.burger-btn {
+  width: max(28px, calc(35 * var(--u)));
+  height: max(24px, calc(24 * var(--u)));
+  min-width: 24px;
+  min-height: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+}
+
+.burger-btn span {
+  display: block;
+  width: 100%;
+  height: max(2px, calc(2.5 * var(--u)));
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Fixed Left Section Rail (exact brief coordinates) */
+.rail {
+  position: fixed;
+  left: calc(29 * var(--u));
+  top: 0;
+  bottom: 0;
+  width: calc(18 * var(--u));
+  min-width: 16px;
+  color: var(--textL);
+  z-index: 8;
+  pointer-events: none;
+  transition: color 0.35s ease, opacity 0.35s ease;
+}
+
+body.light-rail .rail {
+  color: var(--textD);
+}
+
+body.in-shop .rail {
+  opacity: 0;
+}
+
+.rail-label {
+  position: absolute;
+  top: 29.1%;
+  left: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: max(11px, calc(14 * var(--u)));
+  font-weight: 500;
+  line-height: calc(16 * var(--u));
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.rail-track {
+  position: absolute;
+  top: 47.6%;
+  left: calc(7 * var(--u));
+  width: 2px;
+  height: calc(125 * var(--u));
+  background: rgba(210, 138, 106, 0.8);
+  transition: background-color 0.35s ease;
+}
+
+body.light-rail .rail-track {
+  background: rgba(42, 14, 12, 0.55);
+}
+
+.rail-fill {
+  position: absolute;
+  top: 0;
+  left: -0.5px;
+  width: 3px;
+  height: 8%;
+  background: currentColor;
+  transition: height 0.08s linear;
+}
+
+/* Fixed Plus bottom-left */
+.plus {
+  position: fixed;
+  left: calc(35 * var(--u));
+  bottom: calc(38 * var(--u));
+  width: max(20px, calc(26 * var(--u)));
+  height: max(20px, calc(26 * var(--u)));
+  color: var(--textL);
+  z-index: 8;
+  pointer-events: none;
+  transition: color 0.35s ease, opacity 0.35s ease;
+}
+
+body.light-plus .plus {
+  color: var(--textD);
+}
+
+body.in-shop .plus {
+  opacity: 0;
+}
+
+/* Fixed Chat Button bottom-right */
+.chat {
+  position: fixed;
+  right: calc(32 * var(--u));
+  bottom: calc(24 * var(--u));
+  width: max(48px, calc(70 * var(--u)));
+  height: max(48px, calc(70 * var(--u)));
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  border: 0;
+  cursor: pointer;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+}
+
+.chat:hover {
+  transform: translateY(-3px) scale(1.04);
+  background: #dc9879;
+}
+
+.chat svg {
+  width: 46%;
+  height: 46%;
+}
+
+/* Fixed Right Side Indicator (visible only during pinned cake section) */
+.side-ind {
+  position: fixed;
+  right: calc(36 * var(--u));
+  top: 32%;
+  height: 36%;
+  width: 1px;
+  background: rgba(248, 238, 230, 0.35);
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.side-star {
+  position: absolute;
+  left: 50%;
+  top: 0%;
+  width: max(10px, calc(13 * var(--u)));
+  height: max(10px, calc(13 * var(--u)));
+  transform: translate(-50%, -50%);
+}
+
+/* Main Scroll Sections */
+main {
+  position: relative;
+  width: 100%;
+}
+
+.s-hero {
+  position: relative;
+  width: 100%;
+  height: var(--H);
+  background: radial-gradient(ellipse 62% 78% at 31% 52%, #4c0e0f 0%, #2f0a0b 46%, #1e0708 100%);
+  overflow: hidden;
+}
+
+.mini-berry {
+  position: absolute;
+  left: calc(108 * var(--u));
+  top: 12.6%;
+  width: calc(107 * var(--u));
+  filter: blur(calc(4.5 * var(--u)));
+  opacity: 0;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+  animation: berryDrift 7s ease-in-out infinite alternate;
+}
+
+.mini-berry.ready {
+  opacity: 0.82;
+}
+
+@keyframes berryDrift {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(calc(26 * var(--u)), calc(-20 * var(--u))) rotate(14deg);
+  }
+}
+
+.hero-arrow {
+  position: absolute;
+  top: 53.2%;
+  transform: translateY(-50%);
+  width: max(24px, calc(28 * var(--u)));
+  height: max(24px, calc(24 * var(--u)));
+  color: var(--textL);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  z-index: 3;
+  opacity: 0.9;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-arrow:hover {
+  opacity: 0.6;
+}
+
+.hero-arrow-left {
+  left: calc(112 * var(--u));
+}
+
+.hero-arrow-right {
+  right: calc(46 * var(--u));
+}
+
+/* Position hero/band/cream copy on the right half so the left-side strawberry video shines completely unobstructed */
+.hero-copy {
+  position: absolute;
+  left: calc(50% + 90 * var(--u));
+  top: 53.2%;
+  transform: translateY(-50%);
+  width: calc(520 * var(--u));
+  max-width: 44vw;
+  z-index: 3;
+  text-align: right;
+  direction: rtl;
+  color: var(--textL);
+}
+
+.story-label {
+  font-size: max(12px, calc(21 * var(--u)));
+  line-height: 1.3;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.story-label strong {
+  font-weight: 600;
+}
+
+.hero-h1 {
+  margin: calc(10 * var(--u)) 0 0;
+  font-size: max(54px, calc(122 * var(--u)));
+  line-height: 1.06;
+  color: var(--textL);
+}
+
+.hero-h1 span {
+  display: block;
+}
+
+.hero-desc {
+  margin: calc(18 * var(--u)) 0 0;
+  font-size: max(13px, calc(19.5 * var(--u)));
+  line-height: 1.65;
+  color: rgba(248, 238, 230, 0.9);
+  max-width: 34ch;
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: calc(18 * var(--u));
+  margin-top: calc(22 * var(--u));
+  flex-wrap: wrap;
+}
+
+.hero-read-more {
+  height: max(38px, calc(50 * var(--u)));
+  padding: 0 max(22px, calc(32 * var(--u)));
+  font-size: max(13px, calc(17 * var(--u)));
+}
+
+.hero-shop-link {
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: max(13px, calc(17 * var(--u)));
+  font-weight: 500;
+  cursor: pointer;
+  padding: 6px 2px;
+  border-bottom: 1px solid rgba(210, 138, 106, 0.5);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-shop-link:hover {
+  color: var(--textL);
+  border-color: var(--textL);
+}
+
+/* Dots */
+.dots {
+  position: absolute;
+  left: 50.3%;
+  top: 92%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: calc(19 * var(--u));
+  z-index: 3;
+  direction: ltr;
+}
+
+.dot {
+  width: calc(10 * var(--u));
+  height: calc(10 * var(--u));
+  min-width: 7px;
+  min-height: 7px;
+  border-radius: 999px;
+  background: #86716f;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  transition: width 0.35s ease, height 0.35s ease, background-color 0.3s ease;
+}
+
+.dot.active {
+  background: var(--textL);
+}
+
+.dots.dash .dot {
+  width: calc(20 * var(--u));
+  height: 3px;
+  min-height: 3px;
+}
+
+/* Section 2: Band */
+.s-band {
+  position: relative;
+  width: 100%;
+  height: calc(0.58 * var(--H));
+  background: linear-gradient(#1e0708, #1c0607);
+}
+
+.band-copy {
+  position: absolute;
+  left: calc(50% + 140 * var(--u));
+  top: calc(0.06 * var(--H));
+  width: calc(460 * var(--u));
+  max-width: 42vw;
+  font-size: max(28px, calc(52 * var(--u)));
+  line-height: 1.32;
+  color: var(--textL);
+  z-index: 3;
+  text-align: right;
+  direction: rtl;
+}
+
+/* Section 3: Cream */
+.s-cream {
+  position: relative;
+  width: 100%;
+  height: calc(1.19 * var(--H));
+  background: radial-gradient(ellipse 60% 55% at 40% 50%, #fbeee5 0%, #f7e5d9 70%);
+  color: var(--textD);
+  overflow: hidden;
+}
+
+.cream-copy {
+  position: absolute;
+  left: calc(50% + 140 * var(--u));
+  top: calc(0.163 * var(--H));
+  width: calc(460 * var(--u));
+  max-width: 42vw;
+  z-index: 3;
+  text-align: right;
+  direction: rtl;
+  color: var(--textD);
+}
+
+.cream-h2 {
+  margin: calc(14 * var(--u)) 0 0;
+  font-size: max(56px, calc(114 * var(--u)));
+  line-height: 1.1;
+  color: var(--creamHead);
+}
+
+.cream-desc {
+  margin: calc(14 * var(--u)) 0 0;
+  font-size: max(13px, calc(19.5 * var(--u)));
+  line-height: 1.65;
+  color: var(--textD);
+}
+
+.rapture-word {
+  position: absolute;
+  left: 50%;
+  top: calc(0.66 * var(--H));
+  transform: translate(-50%, -50%);
+  font-size: max(92px, calc(245 * var(--u)));
+  line-height: 1;
+  color: var(--fruit);
+  white-space: nowrap;
+  z-index: 3;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Section 4: Cake (Pinned backdrop) */
+.s-cake {
+  position: relative;
+  width: 100%;
+  height: calc(2.3 * var(--H));
+  background: #170707;
+  box-shadow: 0 -2px 0 #d28a6a;
+  z-index: 1;
+}
+
+.cake-bg {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: var(--H);
+  background: radial-gradient(ellipse 62% 72% at 50% 40%, #5a1315 0%, #3d0c0e 44%, #170707 100%);
+  overflow: hidden;
+}
+
+.cake-bg2 {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 92%, #521012 0%, #2a0809 50%, #1c0607 100%);
+  opacity: 0;
+}
+
+/* Fixed pinned overlays for section 4 (z-index: 4) */
+.t3 {
+  position: fixed;
+  right: calc(96 * var(--u));
+  bottom: calc(10.2% - 8px);
+  z-index: 4;
+  text-align: right;
+  direction: rtl;
+  color: var(--textL);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.t3-label {
+  font-size: max(13px, calc(22 * var(--u)));
+  font-weight: 400;
+  opacity: 0;
+}
+
+.t3-title {
+  margin: calc(6 * var(--u)) 0 0;
+  font-size: max(48px, calc(96 * var(--u)));
+  line-height: 1.1;
+  color: var(--textL);
+}
+
+.cta-pin {
+  position: fixed;
+  right: calc(96 * var(--u));
+  top: calc(15.1% - 3px);
+  z-index: 4;
+  text-align: right;
+  direction: rtl;
+  color: var(--textL);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cta-pin.on {
+  pointer-events: auto;
+}
+
+.cta-pin h2 {
+  margin: 0;
+  font-size: max(50px, calc(104 * var(--u)));
+  line-height: 1.08;
+  white-space: nowrap;
+  color: var(--textL);
+}
+
+.cta-pin-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: calc(22 * var(--u));
+}
+
+.cta-pin-btn {
+  height: max(42px, calc(54 * var(--u)));
+  padding: 0 max(26px, calc(38 * var(--u)));
+  font-size: max(13px, calc(18 * var(--u)));
+}
+
+.cta-berry {
+  position: fixed;
+  left: calc(18% + 10 * var(--u));
+  top: 11%;
+  width: calc(150 * var(--u));
+  z-index: 4;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Entrance & Scroll Reveals */
+html.rv-pending [data-rv] {
+  opacity: 0;
+  animation: rvFailsafe 0s linear 3s forwards;
+}
+
+@keyframes rvFailsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+.rv {
+  opacity: 0;
+  transform: translateY(calc(28 * var(--u)));
+  transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rv.d1 {
+  transition-delay: 0.08s;
+}
+.rv.d2 {
+  transition-delay: 0.16s;
+}
+
+.rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Storefront Section (below pinned Cake section) */
+.s-shop {
+  position: relative;
+  z-index: 5;
+  background:
+    radial-gradient(ellipse 65% 45% at 85% 8%, rgba(90, 19, 21, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 12% 35%, rgba(76, 14, 15, 0.32) 0%, transparent 60%),
+    #180506;
+  color: var(--textL);
+  border-top: 1px solid rgba(210, 138, 106, 0.35);
+}
+
+/* Portrait / Mobile Tier (html.pt) */
+html.pt .nav {
+  left: 16px;
+  right: 16px;
+  top: 10px;
+  height: 44px;
+}
+
+html.pt body.in-shop .nav,
+body.in-shop .nav {
+  left: 0;
+  right: 0;
+  top: 0;
+}
+
+html.pt .nav-wordmark {
+  font-size: clamp(24px, 6.8vw, 34px);
+}
+
+html.pt .nav-tagline,
+html.pt .nav-text-link {
+  display: none;
+}
+
+html.pt .nav-actions {
+  gap: 12px;
+}
+
+html.pt .nav-sub-btn {
+  height: 36px;
+  padding: 0 14px;
+  font-size: 12px;
+}
+
+html.pt .burger-btn {
+  width: 26px;
+  height: 22px;
+}
+
+html.pt .rail,
+html.pt .plus,
+html.pt .hero-arrow,
+html.pt .side-ind {
+  display: none !important;
+}
+
+html.pt .chat {
+  right: 16px;
+  bottom: 16px;
+  width: 52px;
+  height: 52px;
+}
+
+html.pt .hero-copy {
+  left: 20px;
+  right: 20px;
+  top: 84px;
+  width: auto;
+  max-width: none;
+  transform: none;
+}
+
+html.pt .hero-copy .story-label,
+html.pt .hero-copy .hero-desc {
+  text-shadow: 0 1px 4px rgba(30, 4, 8, 0.92), 0 0 16px rgba(30, 4, 8, 0.78);
+}
+
+html.pt .hero-h1 {
+  font-size: clamp(54px, 16vw, 108px);
+  margin-top: 8px;
+}
+
+html.pt .hero-desc {
+  font-size: clamp(14px, 3.85vw, 18px);
+  margin-top: 12px;
+}
+
+html.pt .hero-read-more {
+  height: 44px;
+  padding: 0 22px;
+  font-size: 14px;
+}
+
+html.pt .mini-berry {
+  left: auto;
+  right: 20px;
+  top: 66px;
+  width: 54px;
+  filter: blur(3px);
+}
+
+html.pt .dots {
+  top: auto;
+  bottom: 28px;
+  gap: 12px;
+}
+
+html.pt .dot {
+  width: 8px;
+  height: 8px;
+}
+
+html.pt .dots.dash .dot {
+  width: 16px;
+  height: 3px;
+}
+
+html.pt .band-copy {
+  left: 20px;
+  right: 20px;
+  width: auto;
+  max-width: none;
+  top: calc(0.05 * var(--H));
+  font-size: clamp(28px, 8.2vw, 48px);
+}
+
+html.pt .cream-copy {
+  left: 20px;
+  right: 20px;
+  width: auto;
+  max-width: none;
+  top: calc(0.09 * var(--H));
+}
+
+html.pt .cream-h2 {
+  font-size: clamp(56px, 16.5vw, 108px);
+  margin-top: 8px;
+}
+
+html.pt .rapture-word {
+  font-size: clamp(68px, 20vw, 140px);
+}
+
+html.pt .t3 {
+  left: 20px;
+  right: 20px;
+  top: 84px;
+  bottom: auto;
+}
+
+html.pt .t3-title {
+  font-size: clamp(46px, 13.5vw, 92px);
+}
+
+html.pt .cta-pin {
+  left: 20px;
+  right: 20px;
+  top: 84px;
+}
+
+html.pt .cta-pin h2 {
+  font-size: clamp(44px, 12.6vw, 88px);
+  white-space: normal;
+}
+
+html.pt .cta-pin-btn {
+  height: 46px;
+  padding: 0 24px;
+  font-size: 14px;
+}
+
+html.pt .cta-berry {
+  left: 22px;
+  top: calc(100px + clamp(44px, 12.6vw, 88px) * 1.15);
+  width: clamp(72px, 20vw, 120px);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  #stage,
+  .nav,
+  .rail,
+  .plus,
+  .dot,
+  .rv {
+    transition: none !important;
+  }
+  .mini-berry {
+    animation: none !important;
+  }
+  html.rv-pending [data-rv],
+  .rv {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
